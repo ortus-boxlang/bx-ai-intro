@@ -144,6 +144,18 @@ Each example demonstrates specific features. Run them in order to build understa
 | 44 | [Provider Ids](examples/44-provider-id.bxs) | `getConfig().providerId` round trips into `aiService()` (3.8.0, no API key) |
 | 45 | [MCP over STDIO](examples/45-mcp-stdio.bxs) | An MCP server in `mcp-stdio/server.bxs` launched as a child process with `MCP( { command: [ ... ] } )` (no API key) |
 
+### Decision Examples (3.9.0)
+
+Start with the [decisions lesson](examples/46-decisions.md). All run without an API key.
+
+| # | Example | Topics |
+|---|---------|--------|
+| 46 | [Decisions](examples/46-decisions.bxs) | `aiDecide()`: yes/no, choice and score questions, thresholds with `match()` |
+| 47 | [Decision Routing](examples/47-decision-routing.bxs) | `filter()`, `rank()`, `branch()`, `evals()` |
+| 48 | [Decision Guard](examples/48-decision-guard.bxs) | `DecisionGuardMiddleware`: human review of risky tool calls |
+
+---
+
 ### Advanced Agent Mini-Apps (`agents/`)
 
 Each subfolder under [`agents/`](agents/) is a small, self-contained application built with bx-ai — deeper and more realistic than the numbered `examples/`.
