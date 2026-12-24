@@ -1,0 +1,47 @@
+/**
+ * Example 47: Filter, Rank, Route and Measure with Decisions (3.9.0)
+ *
+ * Lesson: examples/46-decisions.md
+ *
+ * No API key needed: the mock answers look at the content, so the results make sense offline.
+ */
+
+provider = server.system.environment.DECISION_PROVIDER ?: "mock"
+
+/**
+ * A decision on the chosen provider, with scripted answers for the mock
+ */
+function decide( required struct answers ){
+	return aiDecide().provider( provider, { providerOptions : { mockAnswers : arguments.answers } } )
+}
+
+messages = [ "URGENT: production is down", "Do you sell stickers?", "FREE MONEY click here" ]
+
+leads = decide( { match : ( text ) => text contains "FREE" ? 0.05 : 0.9 } )
+	.filter( messages, "Is this from a real person?" )
+println( "Real messages: #leads.toList( ' | ' )#" )
+
+ranked = decide( { rank : ( text ) => text contains "URGENT" ? 4 : 1 } )
+	.rank( leads, "How urgent is this?" )
+println( "Most urgent first: #ranked.toList( ' | ' )#" )
+
+// Branches can be closures, agents, models or pipelines
+reply = decide( { branch : "support" } )
+	.branch( "What does the sender need?", {
+		sales   : ( text ) => "Sales will reply to: #text#",
+		support : ( text ) => "A ticket was opened for: #text#"
+	} )
+	.minConfidence( 0.6 )
+	.otherwise( ( text ) => "A person will read: #text#" )
+	.run( "The installer fails." )
+println( reply )
+
+// Measure a decision against labelled samples before you trust it
+report = decide( { isSpam : ( text ) => text contains "winner" ? 0.96 : 0.03 } )
+	.yesNo( "isSpam", "Is this spam?" )
+	.evals( [
+		{ input : "You are a winner, claim now", expected : { isSpam : true } },
+		{ input : "Can you send us a quote?", expected : { isSpam : false } }
+	] )
+	.report()
+println( "Accuracy: #report.accuracy#" )
