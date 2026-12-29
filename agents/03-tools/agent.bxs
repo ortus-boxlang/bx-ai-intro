@@ -9,7 +9,7 @@
  *   calculator     — Evaluate mathematical expressions safely
  *   unitConverter  — Convert between length, weight, temperature, speed, …
  *   timeZone       — Get current time in any city / timezone
- *   currencyQuote  — Live exchange rates (uses exchangerate.host — free, no key)
+ *   currencyQuote  — Live exchange rates (ECB daily rates via allratestoday.com — no key)
  *   weatherNow     — Current weather via wttr.in (free, no key)
  *
  * What you'll learn:
@@ -141,7 +141,7 @@ timeZone = aiTool(
 ).describeTimezone( "Timezone ID (e.g. 'America/New_York') or city name (e.g. 'London', 'Tokyo')" )
 
 // ---------------------------------------------------------------------------
-// Tool 4: Live Currency Exchange Rate (exchangerate.host — free, no key)
+// Tool 4: Live Currency Exchange Rate (ECB daily rates via allratestoday.com — no key)
 // ---------------------------------------------------------------------------
 currencyQuote = aiTool(
     "currencyQuote",
@@ -151,7 +151,7 @@ currencyQuote = aiTool(
             var from   = fromCurrency.toUpperCase().trim()
             var to     = toCurrency.toUpperCase().trim()
             var amt    = val( amount )
-            var url    = "https://api.exchangerate.host/convert?from=#from#&to=#to#&amount=#amt#"
+            var url    = "https://allratestoday.com/api/compat/exchangerate-host/convert?from=#from#&to=#to#&amount=#amt#"
             var http   = new Http( method="GET", url=url )
             var result = http.send().getPrefix()
 
@@ -289,5 +289,5 @@ while ( true ) {
 println( "KEY TAKEAWAYS:" )
 println( "  * describeParamName() generates schema so the model knows how to call tools" )
 println( "  * Agents automatically chain tools when one answer feeds the next" )
-println( "  * Free public APIs (wttr.in, DuckDuckGo, exchangerate.host) need zero credentials" )
+println( "  * Free public APIs (wttr.in, DuckDuckGo, allratestoday.com) need zero credentials" )
 println( "  * Error handling inside tools returns readable messages back to the model" )
